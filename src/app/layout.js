@@ -3,8 +3,6 @@ import "./globals.css";
 import Navbar from "./comps/Navbar";
 import Footer from "./comps/Footer";
 
-
-
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
@@ -17,15 +15,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${outfit.className} h-full antialiased`}
-    >
+    <html lang="en" className={`${outfit.className} h-full antialiased`}>
       <body>
         <Navbar></Navbar>
         {children}
+        <Footer></Footer>
       </body>
-      <Footer></Footer>
     </html>
   );
 }
