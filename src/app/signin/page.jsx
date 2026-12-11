@@ -16,25 +16,25 @@ export default function SignInPage() {
   const onSubmit = async (e) => {
     e.preventDefault();
 
-    
-    const email = e.target.email.value
-    const password = e.target.password.value
+    const email = e.target.email.value;
+    const password = e.target.password.value;
 
-    const {data,error} =  await authClient.signIn.email({
-        email,password, callbackURL:"/"
-    })
+    const { data, error } = await authClient.signIn.email({
+      email,
+      password,
+      callbackURL: "/",
+    });
 
-    console.log({data,error})
-    
+    console.log({ data, error });
   };
+
+  const handleGoogleSignIn = () => {};
 
   return (
     <Card className="border mx-auto w-125 py-10 mt-5">
       <h1 className="text-center text-2xl font-bold">Sign Up</h1>
 
       <Form className="flex w-96 mx-auto flex-col gap-4" onSubmit={onSubmit}>
-        
-
         <TextField
           isRequired
           name="email"
@@ -89,6 +89,9 @@ export default function SignInPage() {
           </Button>
         </div>
       </Form>
+
+      <p className="text-2xl text-center font-bold">Or</p>
+      <Button className={"w-full"}> Sign in with Google</Button>
     </Card>
   );
 }

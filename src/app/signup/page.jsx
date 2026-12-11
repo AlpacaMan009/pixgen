@@ -105,6 +105,9 @@ export default function SignUpPage() {
           </Button>
         </div>
       </Form>
+
+      <p className="text-2xl text-center font-bold">Or</p>
+      <Button className={"w-full"}> Sign up with Google</Button>
     </Card>
   );
 }
